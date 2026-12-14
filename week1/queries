@@ -1,0 +1,56 @@
+SELECT current_database(), current_user;
+SELECT * FROM employees;
+
+select emp_name,dept from employees where salary > 50000;
+
+select * from employees where city='Hyderabad' order by salary desc;
+
+select dept from employees group by dept having avg(salary)>48000;
+
+select distinct salary from employees order by salary desc limit 2;
+
+select emp_name, avg(salary) over(partition by dept) as avg_sal from employees;
+
+select e.emp_name, d.department from employees e join  departments d on e.dept = d.department;
+
+select dept , count(*) as emp_cnt from employees group by dept;
+
+select d.department, e.emp_name from departments d left join employees e on d.department = e.dept where e.emp_name is null;
+
+select emp_name, dept , salary from (select emp_name,dept, salary ,rank() over(partition by dept order by salary desc) as rnk from employees )as rankemp where rnk=1;
+
+SELECT d.department, d.manager 
+FROM departments d
+WHERE NOT EXISTS (
+    SELECT 1
+    FROM employees e
+    WHERE e.dept = d.department
+);
+
+select dept,round(avg(salary),2) as avg_salary from employees group by dept having avg(salary) > 50000;
+
+WITH department_salary AS (
+    SELECT
+        dept,
+        ROUND(AVG(salary), 2) AS avg_salary
+    FROM employees
+    GROUP BY dept
+)
+SELECT dept, avg_salary
+FROM department_salary
+WHERE avg_salary > 50000
+ORDER BY avg_salary DESC;
+
+select emp_name, salary ,case when salary>60000 then 'high' when salary between 40000 and 60000 then 'medium' else 'low' end as salary_category from employees;
+
+select * from orders;
+
+--Task: Find the total sales amount for each month.
+SELECT
+    DATE_TRUNC('month', order_date)::DATE AS month,
+    SUM(amount) AS total_sales
+FROM orders
+GROUP BY DATE_TRUNC('month', order_date)
+ORDER BY month;
+
+select customer_id, amount from orders group by customer_id, amount having sum(amount) > 4000;
