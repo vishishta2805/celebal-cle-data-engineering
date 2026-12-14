@@ -1,0 +1,14 @@
+# Python cache
+__pycache__/
+*.pyc
+
+# Virtual environments
+.venv/
+venv/
+
+# Mac files
+.DS_Store
+
+# Raw and processed datasets
+**/data/raw/
+**/data/processed/
